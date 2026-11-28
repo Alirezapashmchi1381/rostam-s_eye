@@ -1,0 +1,8 @@
+{
+  "name": "Topbar System Monitor",
+  "description": "Shows CPU, RAM, SSD and network usage next to the clock",
+  "uuid": "topbar-system-monitor@local",
+  "shell-version": ["46"],
+  "version-name": "1.0",
+  "stylesheet": "stylesheet.css"
+}

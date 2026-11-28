@@ -1,0 +1,50 @@
+/* Top-bar system monitor widget styling. */
+.panel-status-button-box {
+    background-color: #000000;
+    border-radius: 5px;
+    /* Compact capsule: smaller base font and lighter padding so the whole
+       widget reads as a slim pill in the bar without crowding neighbors. */
+    padding: 2px 7px;
+    color: #00ff00;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1em;
+}
+
+/* The status-line box holds three sibling actors laid out left-to-right:
+   the status labels, the network readout, and the ASCII eye watermark. The
+   network readout is the only variable-width content, so it is locked to a
+   FIXED width here (min == width == max) so that changing throughput can never
+   shift, compress, or hide the watermark to its right, and its own text never
+   wraps. The watermark actor is fixed-size and never ellipsized, so it renders
+   whole on every tick. */
+/* Layout shift (St transitions / auto-resize / scroll) is disallowed on the
+   network area by the task requirements; no rule in this stylesheet declares a
+   transition or animation, so nothing on this box animates. */
+.monitor-status {
+    font-feature-settings: "tnum" 1;
+}
+.monitor-net {
+    /* Fixed-width lock sized to the widest expected reading:
+       "▲ 999.99 MiB/s ▼ 999.99 MiB/s" at the largest segment font size.
+       DSEG7's decimal digit advance is ~0.82 em and its unit run ("MiB/s")
+       falls back for the '/' glyph, so the box is sized generously with
+       padding to absorb those non-constant widths; the equal min/max clamp is
+       what guarantees a stationary footprint even for extreme magnitudes
+       (anything wider is clipped cleanly, never shifting its siblings).
+       Rescaled to match the slimmer segment fonts (max now 13pt, down from
+       18pt) so the fixed box also takes less room in the bar. */
+    width: 18em;
+    min-width: 18em;
+    max-width: 18em;
+    font-feature-settings: "tnum" 1;
+    text-align: right;
+    /* DSEG7 digits are already tabular, so "tnum" is a no-op for them -- but it
+       is declared anyway (per the fixed-layout requirement) to force tabular
+       figures on any substituted fallback glyphs ('.', '/', unit letters) that
+       Pango pulls from non-DSEG7 fonts, keeping those runs the same width. */
+}
+.monitor-art {
+    font-feature-settings: "tnum" 1;
+}
+
